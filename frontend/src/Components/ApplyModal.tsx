@@ -1,7 +1,11 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { X, Upload, CheckCircle, FileText } from "lucide-react";
+//my added code
+import axios from "axios";
+import { resume } from "react-dom/server";
 
 interface ApplyModalProps {
+  job_Id: number;
   jobTitle: string;
   companyName: string;
   isOpen: boolean;
@@ -9,33 +13,72 @@ interface ApplyModalProps {
 }
 
 const ApplyModal = ({
+  //Added code
+  job_Id,
   jobTitle,
   companyName,
   isOpen,
   onClose,
 }: ApplyModalProps) => {
   const [step, setStep] = useState(1);
-  const [cvFile, setCvFile] = useState<File | null>(null);
+  const [cvFile, setCvFile] = useState("timmy");
+const [coverLetter, setCoverLetter] = useState("");
+  const [notes, setNotes] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+//${localStorage.getItem("token")
+    try {
+      const response = await axios.post(
+        `http://localhost:3000/api/application/${job_Id}`, // backend endpoint
+        {
+          resume_url: cvFile, // You might need to handle file upload differently
+          coverLetter,
+           notes,
+        },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0aW1teWFkZWphbGFAZ21haWwiLCJyb2xlIjoiam9ic2Vla2VyIiwiaWF0IjoxNzY2MDg4MzQ2LCJleHAiOjE3NjYwOTE5NDZ9.1tb7feZFm33ha9R5m1lpuj35Y6L5OrMDafAvprIJbbI`,
+          },
+        }
+      );
+
+      console.log("Success:", response.data);
+      alert("Application submitted!");
+    } catch (error: any) {
+      console.error(
+        "Error:",
+        error.response?.data || error.message
+      );
+      alert("Failed to submit application");
+    } finally {
+      setLoading(false);
+    }
+  };
+
 
   if (!isOpen) return null;
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setCvFile(e.target.files[0]);
-    }
-  };
+  // const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   if (e.target.files && e.target.files[0]) {
+  //     setCvFile(e.target.files[0]);
+  //   }
+  // };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!cvFile) {
-      alert("Please upload your Resume/CV before submitting.");
-      return;
-    }
+  // const handleSubmit = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   if (!cvFile) {
+  //     alert("Please upload your Resume/CV before submitting.");
+  //     return;
+  //   }
 
-    setTimeout(() => {
-      setStep(2);
-    }, 1000);
-  };
+  //   setTimeout(() => {
+  //     setStep(2);
+  //   }, 1000);
+  // };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
@@ -58,7 +101,7 @@ const ApplyModal = ({
 
         {step === 1 && (
           <form onSubmit={handleSubmit} className="p-6 space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            {/* <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   First Name <span className="text-red-500">*</span>
@@ -70,8 +113,8 @@ const ApplyModal = ({
                   placeholder="John"
                 />
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+              <div> */}
+                {/* <label className="block text-sm font-medium text-gray-700 mb-1">
                   Last Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -81,9 +124,9 @@ const ApplyModal = ({
                   placeholder="Doe"
                 />
               </div>
-            </div>
+            </div> */}
 
-            <div>
+            {/* <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Email Address <span className="text-red-500">*</span>
               </label>
@@ -93,7 +136,7 @@ const ApplyModal = ({
                 className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition"
                 placeholder="john@example.com"
               />
-            </div>
+            </div> */}
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -105,13 +148,14 @@ const ApplyModal = ({
                 }`}
               >
                 <input
-                  type="file"
+                  type="text"  //file
                   accept=".pdf,.doc,.docx"
-                  onChange={handleFileChange}
-                  required={!cvFile}
+                  onChange={(e) => {e.target.value && setCvFile(e.target.value);}}
+                  // required={!cvFile}
                   className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  value={cvFile}
                 />
-                {cvFile ? (
+                {/* {cvFile ? (
                   <div className="flex items-center justify-center gap-2 text-indigo-600 font-medium">
                     <FileText className="w-5 h-5" />
                     {cvFile.name}
@@ -141,7 +185,7 @@ const ApplyModal = ({
                       PDF, DOC, DOCX (Max 5MB)
                     </p>
                   </>
-                )}
+                )} */}
               </div>
             </div>
 
@@ -154,6 +198,22 @@ const ApplyModal = ({
                 rows={4}
                 className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition resize-none"
                 placeholder="Tell us why you're a great fit..."
+                value={coverLetter}
+                onChange={(e) => setCoverLetter(e.target.value)}
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Notes <span className="text-red-500">*</span>
+              </label>
+              <textarea
+                required
+                rows={4}
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition resize-none"
+                placeholder="Tell us why you're a great fit..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
               />
             </div>
 
@@ -161,7 +221,9 @@ const ApplyModal = ({
               <button
                 type="submit"
                 className="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200"
-              >
+                onClick={handleSubmit}
+             >
+                
                 Submit Application
               </button>
             </div>

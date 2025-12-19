@@ -13,99 +13,100 @@ import {
 
 import { Header } from "../Components/Header.tsx";
 import { Footer } from "../Components/Footer.tsx";
-
-const jobs = [
-  {
-    id: 1,
-    title: "Senior Frontend Developer",
-    company: "TechCorp Inc",
-    location: "San Francisco, CA",
-    type: "Full-time",
-    salary: "$120,000 - $160,000",
-    posted: "12/10/2024",
-    status: "Open",
-    description:
-      "We are looking for an experienced Frontend Developer to join our team. You will be responsible for building responsive web applications using modern frameworks.",
-    requirements:
-      "5+ years of experience with React, TypeScript, and modern CSS. Strong understanding of web performance and accessibility.",
-  },
-  {
-    id: 2,
-    title: "Product Designer",
-    company: "DesignHub",
-    location: "Remote",
-    type: "Remote",
-    salary: "$90,000 - $130,000",
-    posted: "12/12/2024",
-    status: "Open",
-    description:
-      "Join our design team to create beautiful and intuitive user experiences for our SaaS product.",
-    requirements:
-      "3+ years of product design experience. Proficient in Figma, user research, and design systems.",
-  },
-  {
-    id: 3,
-    title: "Full Stack Engineer",
-    company: "StartupXYZ",
-    location: "New York, NY",
-    type: "Full-time",
-    salary: "$100,000 - $140,000",
-    posted: "12/8/2024",
-    status: "Open",
-    description:
-      "Build and maintain scalable web applications. Work across the entire stack from database to UI.",
-    requirements:
-      "Experience with Node.js, React, PostgreSQL. Understanding of cloud infrastructure (AWS/GCP).",
-  },
-  {
-    id: 4,
-    title: "Marketing Manager",
-    company: "GrowthCo",
-    location: "Austin, TX",
-    type: "Full-time",
-    salary: "$80,000 - $110,000",
-    posted: "12/14/2024",
-    status: "Open",
-    description:
-      "Lead our marketing initiatives and develop strategies to grow our user base.",
-    requirements:
-      "4+ years in B2B SaaS marketing. Experience with content marketing, SEO, and analytics.",
-  },
-  {
-    id: 5,
-    title: "DevOps Engineer",
-    company: "TechCorp Inc",
-    location: "Remote",
-    type: "Remote",
-    salary: "$110,000 - $150,000",
-    posted: "12/11/2024",
-    status: "Open",
-    description:
-      "Manage and improve our cloud infrastructure. Implement CI/CD pipelines and monitoring systems.",
-    requirements:
-      "Strong experience with Kubernetes, Docker, and cloud platforms. Knowledge of IaC tools like Terraform.",
-  },
-  {
-    id: 6,
-    title: "Data Analyst",
-    company: "DataDriven Co",
-    location: "Boston, MA",
-    type: "Full-time",
-    salary: "$70,000 - $95,000",
-    posted: "12/9/2024",
-    status: "Open",
-    description:
-      "Analyze data to provide actionable insights for business decisions.",
-    requirements:
-      "SQL, Python, data visualization tools (Tableau/PowerBI). Statistics background preferred.",
-  },
-];
+import { useJobs } from '../hooks/Use-jobs';
+// const jobs = [
+//   {
+//     id: 1,
+//     title: "Senior Frontend Developer",
+//     company: "TechCorp Inc",
+//     location: "San Francisco, CA",
+//     type: "Full-time",
+//     salary: "$120,000 - $160,000",
+//     posted: "12/10/2024",
+//     status: "Open",
+//     description:
+//       "We are looking for an experienced Frontend Developer to join our team. You will be responsible for building responsive web applications using modern frameworks.",
+//     requirements:
+//       "5+ years of experience with React, TypeScript, and modern CSS. Strong understanding of web performance and accessibility.",
+//   },
+//   {
+//     id: 2,
+//     title: "Product Designer",
+//     company: "DesignHub",
+//     location: "Remote",
+//     type: "Remote",
+//     salary: "$90,000 - $130,000",
+//     posted: "12/12/2024",
+//     status: "Open",
+//     description:
+//       "Join our design team to create beautiful and intuitive user experiences for our SaaS product.",
+//     requirements:
+//       "3+ years of product design experience. Proficient in Figma, user research, and design systems.",
+//   },
+//   {
+//     id: 3,
+//     title: "Full Stack Engineer",
+//     company: "StartupXYZ",
+//     location: "New York, NY",
+//     type: "Full-time",
+//     salary: "$100,000 - $140,000",
+//     posted: "12/8/2024",
+//     status: "Open",
+//     description:
+//       "Build and maintain scalable web applications. Work across the entire stack from database to UI.",
+//     requirements:
+//       "Experience with Node.js, React, PostgreSQL. Understanding of cloud infrastructure (AWS/GCP).",
+//   },
+//   {
+//     id: 4,
+//     title: "Marketing Manager",
+//     company: "GrowthCo",
+//     location: "Austin, TX",
+//     type: "Full-time",
+//     salary: "$80,000 - $110,000",
+//     posted: "12/14/2024",
+//     status: "Open",
+//     description:
+//       "Lead our marketing initiatives and develop strategies to grow our user base.",
+//     requirements:
+//       "4+ years in B2B SaaS marketing. Experience with content marketing, SEO, and analytics.",
+//   },
+//   {
+//     id: 5,
+//     title: "DevOps Engineer",
+//     company: "TechCorp Inc",
+//     location: "Remote",
+//     type: "Remote",
+//     salary: "$110,000 - $150,000",
+//     posted: "12/11/2024",
+//     status: "Open",
+//     description:
+//       "Manage and improve our cloud infrastructure. Implement CI/CD pipelines and monitoring systems.",
+//     requirements:
+//       "Strong experience with Kubernetes, Docker, and cloud platforms. Knowledge of IaC tools like Terraform.",
+//   },
+//   {
+//     id: 6,
+//     title: "Data Analyst",
+//     company: "DataDriven Co",
+//     location: "Boston, MA",
+//     type: "Full-time",
+//     salary: "$70,000 - $95,000",
+//     posted: "12/9/2024",
+//     status: "Open",
+//     description:
+//       "Analyze data to provide actionable insights for business decisions.",
+//     requirements:
+//       "SQL, Python, data visualization tools (Tableau/PowerBI). Statistics background preferred.",
+//   },
+// ];
 
 const EachJob = () => {
+  const { jobs, loading, error } = useJobs();
   const { id } = useParams<{ id: string }>();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const job = jobs.find((j) => j.id === Number(id));
+  const job = jobs.find((j) => j.job_Id === Number(id));
 
   if (!job) {
     return (
@@ -144,7 +145,7 @@ const EachJob = () => {
                 {job.title}
               </h1>
               <p className="text-xl text-slate-500 font-medium">
-                {job.company}
+                {job.company_name}
               </p>
             </div>
 
@@ -156,17 +157,17 @@ const EachJob = () => {
 
               <div className="flex items-center text-slate-500">
                 <Briefcase className="w-5 h-5 mr-3 text-slate-400" />
-                {job.type}
+                {job.job_type}
               </div>
 
               <div className="flex items-center text-slate-500">
                 <DollarSign className="w-5 h-5 mr-3 text-slate-400" />
-                {job.salary}
+                {job.salary_min} - {job.salary_max}
               </div>
 
               <div className="flex items-center text-slate-500">
                 <Calendar className="w-5 h-5 mr-3 text-slate-400" />
-                Posted {job.posted}
+                Posted {job.createdAt}
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
@@ -195,10 +196,10 @@ const EachJob = () => {
 
             <div className="flex gap-3 mb-10">
               <span className="px-4 py-1.5 rounded-full bg-slate-100 text-slate-600 font-medium text-sm border border-slate-200">
-                {job.type}
+                {job.location_type}
               </span>
               <span className="px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 font-medium text-sm border border-emerald-100">
-                {job.status}
+                {job.isACTIVE}
               </span>
             </div>
 
@@ -225,10 +226,11 @@ const EachJob = () => {
 
       <Footer />
       <ApplyModal
+        job_Id={job.job_Id}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         jobTitle={job.title}
-        companyName={job.company}
+        companyName={job.company_name}
       />
     </div>
   );

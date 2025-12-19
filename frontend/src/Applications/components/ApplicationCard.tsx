@@ -28,9 +28,9 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({ application })
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
           <h3 className="text-lg font-semibold text-gray-900 mb-1 hover:text-indigo-900">
-            {application.jobTitle}
+            {application.job.title}
           </h3>
-          <p className="text-sm text-gray-600">{application.company}</p>
+          <p className="text-sm text-gray-600">{application.job.company_name}</p>
         </div>
         <span className={`px-3 py-1 rounded-md text-xs font-semibold border ${getStatusColor(application.status)}`}>
           {application.status}
@@ -38,7 +38,7 @@ export const ApplicationCard: React.FC<ApplicationCardProps> = ({ application })
       </div>
       
       <div className="text-sm text-gray-500">
-        Applied on {application.appliedDate}
+        Applied on {application.job.createdAt}
       </div>
     </div>
   );

@@ -1,13 +1,14 @@
 // src/Dashboard/JobSeeker/JobSeekerDashboard.tsx
 
 import React, { useState, useEffect } from 'react';
-import { FileText, TrendingUp, Bookmark, Briefcase } from 'lucide-react';
+import { FileText, TrendingUp, Bookmark, Briefcase, AppWindow } from 'lucide-react';
 import { StatCard } from './components/StatCard';
 import { ApplicationStatusBreakdown } from './components/ApplicationStatusBreakdown';
 import { RecentApplications } from './components/RecentApplications';
 import { Header } from '../../Components/Header';
 import { Footer} from '../../Components/Footer';
 import type { DashboardStats, StatusBreakdown, Application } from './types';
+import axios from 'axios';
 
 const JobSeekerDashboard: React.FC = () => {
 
@@ -25,32 +26,113 @@ const JobSeekerDashboard: React.FC = () => {
     rejected: 0,
     hired: 0,
   });
+//Handles RECENT aPPLICATION
+  const [Applications, setApplications] = useState([]);
 
-  const [recentApplications] = useState<Application[]>([
-    {
-      id: '1',
-      jobTitle: 'Senior Frontend Developer',
-      company: 'TechCorp Inc',
-      appliedDate: '12/11/2024',
-      status: 'Shortlisted',
-    },
-    {
-      id: '2',
-      jobTitle: 'Full Stack Engineer',
-      company: 'StartupXYZ',
-      appliedDate: '12/9/2024',
-      status: 'Applied',
-    },
-    {
-      id: '3',
-      jobTitle: 'DevOps Engineer',
-      company: 'TechCorp Inc',
-      appliedDate: '12/12/2024',
-      status: 'Applied',
-    },
-  ]);
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const response = await axios.get('http://localhost:3000/api/dashboard/recentapplications',     {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0aW1teWFkZWphbGFAZ21haWwiLCJyb2xlIjoiam9ic2Vla2VyIiwiaWF0IjoxNzY2MDk2Mzg5LCJleHAiOjE3NjYwOTk5ODl9.fjOJmqit0TDhIQukF1Cv0Mnw47XHgj_Jtdl63pgcZ18`,
+          },
+        }
+      );
+
+        console.log('Raw response:', response.data); // You’ll see { message, jobs }
+        
+        setApplications(response.data.applications); // ✅ get the array
+        console.log('Fetched jobs:', response.data.applications);
+      } catch (err) {
+        console.error('Error fetching jobs:', err);
+      }
+    };
+  
+    fetchJobs();
+    console.log('Applications state after fetch:', Applications);
+  }, []);
+ //GET DASHBOARD STATS
+  // const [recentApplications] = useState<Application[]>([
+  //   {
+  //     id: '1',
+  //     jobTitle: 'Senior Frontend Developer',
+  //     company: 'TechCorp Inc',
+  //     appliedDate: '12/11/2024',
+  //     status: 'Shortlisted',
+  //   },
+  //   {
+  //     id: '2',
+  //     jobTitle: 'Full Stack Engineer',
+  //     company: 'StartupXYZ',
+  //     appliedDate: '12/9/2024',
+  //     status: 'Applied',
+  //   },
+  //   {
+  //     id: '3',
+  //     jobTitle: 'DevOps Engineer',
+  //     company: 'TechCorp Inc',
+  //     appliedDate: '12/12/2024',
+  //     status: 'Applied',
+  //   },
+  // ]);
+
+  //GET DASHBOARD STATS
+  const [DashboardStats, setDashboardStats] = useState([]);
+
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const response = await axios.get('http://localhost:3000/api/dashboard/jobseeker',     {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0aW1teWFkZWphbGFAZ21haWwiLCJyb2xlIjoiam9ic2Vla2VyIiwiaWF0IjoxNzY2MDk2Mzg5LCJleHAiOjE3NjYwOTk5ODl9.fjOJmqit0TDhIQukF1Cv0Mnw47XHgj_Jtdl63pgcZ18`,
+          },
+        }
+      );
+
+        console.log('Dashboardstats response:', response.data); // You’ll see { message, jobs }
+        
+        setDashboardStats(response.data.stats); // ✅ get the array
+        console.log('Fetched jobs:', response.data.stats);
+      } catch (err) {
+        console.error('Error fetching jobs:', err);
+      }
+    };
+  
+    fetchJobs();
+    console.log('Applications state after fetch:', Applications);
+  }, []);
+
 
   const user = { name: 'John Doe', email: 'john@example.com' }; // Replace with actual user data
+//Get status status
+const [StatusStats, setStatusStats] = useState([]);
+
+useEffect(() => {
+  const fetchJobs = async () => {
+    try {
+      const response = await axios.get('http://localhost:3000/api/dashboard/applicationstatus',     {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0aW1teWFkZWphbGFAZ21haWwiLCJyb2xlIjoiam9ic2Vla2VyIiwiaWF0IjoxNzY2MTAwMTg3LCJleHAiOjE3NjYxMDM3ODd9.B_tKmHi8hPwf2_j2rvMB0ag2L42yKlRd2dMiCHxsABA`,
+        },
+      }
+    );
+
+      console.log('Dashboardstats response:', response.data); // You’ll see { message, jobs }
+      
+      setStatusStats(response.data.statusBreakdown); // ✅ get the array
+      console.log('Status jobs:', response.data.statusBreakdown);
+    } catch (err) {
+      console.error('Error fetching jobs:', err);
+    }
+  };
+
+  fetchJobs();
+  console.log('Applications state after fetch:', Applications);
+}, []);
+
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -72,7 +154,7 @@ const JobSeekerDashboard: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatCard
             title="Total Applications"
-            value={stats.totalApplications}
+            value={DashboardStats.totalApplications}
             icon={<FileText className="w-5 h-5" />}
           />
           <StatCard
@@ -82,7 +164,7 @@ const JobSeekerDashboard: React.FC = () => {
           />
           <StatCard
             title="Bookmarked Jobs"
-            value={stats.bookmarkedJobs}
+            value={DashboardStats.totalBookmarks}
             icon={<Bookmark className="w-5 h-5" />}
           />
           <StatCard
@@ -94,11 +176,11 @@ const JobSeekerDashboard: React.FC = () => {
 
         {/* Status Breakdown */}
         <div className="mb-8">
-          <ApplicationStatusBreakdown statusData={statusData} />
+          <ApplicationStatusBreakdown statusData={StatusStats} />
         </div>
 
         {/* Recent Applications */}
-        <RecentApplications applications={recentApplications} />
+        <RecentApplications applications={Applications} />
       </main>
 
       {/* Footer */}

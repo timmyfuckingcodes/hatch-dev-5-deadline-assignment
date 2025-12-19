@@ -40,16 +40,16 @@ export const RecentApplications: React.FC<RecentApplicationsProps> = ({ applicat
 
           {/* List Section */}
           <div className="flex flex-col">
-              {applications.map((app, index) => (
+              { applications.map((app, index) => (
                   <div key={app.id}>
                       <div className="p-6">
                           <div className="flex items-start justify-between">
                               <div className="flex-1">
                                   <h3 className="text-md font-medium text-gray-900 mb-1 hover:text-indigo-900">
-                                      {app.jobTitle}
+                                      {app.job.title}
                                   </h3>
-                                  <p className="text-sm text-gray-500 mb-2 font-medium">{app.company}</p>
-                                  <p className="text-xs text-gray-400">Applied {app.appliedDate}</p>
+                                  <p className="text-sm text-gray-500 mb-2 font-medium">{app.job.company_name}</p>
+                                  <p className="text-xs text-gray-400">Applied {app.job.createdAt}</p>
                               </div>
 
                               {/* Status Badge */}

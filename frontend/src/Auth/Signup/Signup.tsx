@@ -1,7 +1,430 @@
-const Signup = () => {
-  return (
-    <div>Signup</div>
-  )
-}
+// import React, { useState } from "react";
+// import { Header } from "../../Components/Header";
+// import { Footer } from "../../Components/Footer";
+// import { Briefcase } from "lucide-react";
+// import { Link, useNavigate } from "react-router-dom";
+// import axios from "axios";
 
-export default Signup
+// // interface RegisterData {
+// //   firstname: string;
+// //   lastname: string;
+// //   email: string;
+// //   password: string;
+// //   role: "jobseeker" | "employer"; // adjust according to your roles
+// // }
+
+
+
+
+
+
+// const Signup: React.FC = () => {
+//   const navigate = useNavigate();
+//   const [firstname, setFirstname] = useState("");
+//   const [lastname, setLastname] = useState("");
+//   const [email, setEmail] = useState("");
+//   const [password, setPassword] = useState("");
+//   const [userType, setUserType] = useState<"jobseeker" | "employer">(
+//     "jobseeker"
+//   );
+
+
+
+//   // const registerUser = async (data: RegisterData) => {
+//   //   try {
+//   //     const response = await axios.post("http://localhost:3000/api/register", data);
+  
+//   //     console.log("Registration successful:", response.data);
+//   //     return response.data;
+//   //   } catch (error: any) {
+//   //     console.error("Registration failed:", error.response?.data || error.message);
+//   //     throw error;
+//   //   }
+//   // };
+//   // const handleRegister = async () => {
+  
+  
+//   //   try {
+//   //     const result = await registerUser(data);
+//   //     console.log("Registered user:", result);
+//   //   } catch (err) {
+//   //     console.error("Error registering user:", err);
+//   //   }
+//   // };
+  
+  
+
+//   const [isLoading, setIsLoading] = useState(false);
+
+//   const handleSignup = (e: React.FormEvent) => {
+//     e.preventDefault();
+//     setIsLoading(true);
+// console.log("Signup data:", { firstname, lastname, email, password, userType });
+//     setTimeout(() => {
+//       const mockUser = {
+//         name: name,
+//         email: email,
+//         password:password,
+//         role: userType,
+//       };
+//       localStorage.setItem("user", JSON.stringify(mockUser));
+
+//       if (userType === "employer") {
+//         navigate("/employer");
+//       } else {
+//         navigate("/jobseeker");
+//       }
+
+//       setIsLoading(false);
+//     }, 1500);
+
+  
+//   };
+  
+//   };
+
+//   return (
+//     <div className="min-h-screen bg-gray-50 flex flex-col">
+//       <Header
+
+//       <main className="grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+//         <div className="w-full max-w-md bg-white rounded-2xl shadow-sm p-8">
+//           {/* Logo and Title */}
+//           <div className="text-center mb-6">
+//             <div className="mx-auto w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mb-4">
+//               <Briefcase className="w-6 h-6 text-white" strokeWidth={2.5} />
+//             </div>
+//             <h1 className="text-1xl font-medium text-gray-800">
+//               Create Account
+//             </h1>
+//             <p className="text-gray-500 mt-1">
+//               Join HireLink and start your journey
+//             </p>
+//           </div>
+
+//           <div className="bg-gray-50 p-1 rounded-lg flex mb-6">
+//             <button
+//               type="button"
+//               className={`flex-1 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
+//                 userType === "jobseeker"
+//                   ? "bg-white text-gray-900 shadow-sm"
+//                   : "text-gray-500 hover:text-gray-700"
+//               }`}
+//               onClick={() => setUserType("jobseeker")}
+//             >
+//               Job Seeker
+//             </button>
+//             <button
+//               type="button"
+//               className={`flex-1 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
+//                 userType === "employer"
+//                   ? "bg-white text-gray-900 shadow-sm"
+//                   : "text-gray-500 hover:text-gray-700"
+//               }`}
+//               onClick={() => setUserType("employer")}
+//             >
+//               Employer
+//             </button>
+//           </div>
+//           <form className="space-y-4" onSubmit={handleSignup}>
+//             <div>
+//               <label
+//                 htmlFor="firstname"
+//                 className="block text-sm font-medium text-gray-700 mb-1"
+//               >
+//                 {userType === "employer" ? "Company Name" : "Full Name"}
+//               </label>
+//               <input
+//                 required
+//                 type="text"
+//                 id="name"
+//                 className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+//                 placeholder={
+//                   userType === "employer" ? "Tech Corp LLC" : "John Doe"
+                
+//                 }
+//                 onChange={(e) => setFirstname(e.target.value)}
+//               />
+//             </div>
+//             <div>
+//               <label
+//                 htmlFor="lastname"
+//                 className="block text-sm font-medium text-gray-700 mb-1"
+//               >
+//                 {userType === "employer" ? "Company Name" : "Full Name"}
+//               </label>
+//               <input
+//                 required
+//                 type="text"
+//                 id="name"
+//                 className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+//                 placeholder={
+//                   userType === "employer" ? "Tech Corp LLC" : "John Doe"
+//                 }
+//                 onChange={(e) => setLastname(e.target.value)}
+//               />
+//             </div>
+//             <div>
+//               <label
+//                 htmlFor="email"
+//                 className="block text-sm font-medium text-gray-700 mb-1"
+//               >
+//                 Email
+//               </label>
+//               <input
+//                 required
+//                 type="email"
+//                 id="email"
+//                 className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+//                 placeholder="your@email.com"
+//                 onChange={(e) => setEmail(e.target.value)}
+//               />
+//             </div>
+//             <div>
+//               <label
+//                 htmlFor="password"
+//                 className="block text-sm font-medium text-gray-700 mb-1"
+//               >
+//                 Password
+//               </label>
+//               <input
+//                 required
+//                 type="password"
+//                 id="password"
+//                 className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+//                 placeholder="••••••••"
+//                 onChange={(e) => setPassword(e.target.value)}
+//               />
+//             </div>
+//             <button
+//               type="submit"
+//               disabled={isLoading}
+//               className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition-colors duration-200 flex items-center justify-center"
+            
+//             >
+//               {isLoading
+//                 ? "Creating Account..."
+//                 : userType === "employer"
+//                 ? "Create Employer Account"
+//                 : "Create Job Seeker Account"}
+//             </button>
+//           </form>
+
+//           <div className="mt-6 text-center text-sm text-gray-600">
+//             Already have an account?{" "}
+//             <Link
+//               to="/login"
+//               className="text-indigo-600 hover:text-indigo-500 font-medium"
+//             >
+//               Login
+//             </Link>
+//           </div>
+//         </div>
+//       </main>
+//       <Footer />
+//     </div>
+//   );
+// };
+
+// export default Signup;
+import React, { useEffect, useState } from "react";
+import { Header } from "../../Components/Header";
+import { Footer } from "../../Components/Footer";
+import { Briefcase } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+
+const Signup: React.FC = () => {
+
+
+ ;
+  const [firstname, setFirstname] = useState<String>("");
+  const [lastname, setLastname] = useState<String>("");
+  const [email, setEmail] = useState<String>("");
+  const [password, setPassword] = useState<String>("");
+
+  const navigate = useNavigate();
+
+  const [userType, setUserType] = useState<"jobseeker" | "employer">(
+    "jobseeker"
+  );
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSignup = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    const mockUser = {
+      firstname: firstname,
+      lastname: lastname,
+      email: email,
+      password: password,
+      role: userType,
+    };
+    useEffect(() => {
+      console.log("Signup data:", mockUser);
+      const registerUser = async (data: typeof mockUser) => {
+            try {
+              const response = await axios.post("http://localhost:3000/api/register", data);
+          
+              console.log("Registration successful:", response.data);
+              return response.data;
+            } catch (error: any) {
+              console.error("Registration failed:", error.response?.data || error.message);
+              throw error;
+            }
+          };
+
+
+      if (userType === "employer") {
+        navigate("/employer");
+      } else {
+        navigate("/jobseeker");
+      }
+      registerUser(mockUser);
+      setIsLoading(false);
+    }, []);
+   
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <Header />
+
+      <main className="grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-sm p-8">
+          {/* Logo and Title */}
+          <div className="text-center mb-6">
+            <div className="mx-auto w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mb-4">
+              <Briefcase className="w-6 h-6 text-white" strokeWidth={2.5} />
+            </div>
+            <h1 className="text-1xl font-medium text-gray-800">
+              Create Account
+            </h1>
+            <p className="text-gray-500 mt-1">
+              Join HireLink and start your journey
+            </p>
+          </div>
+
+          <div className="bg-gray-50 p-1 rounded-lg flex mb-6">
+            <button
+              type="button"
+              className={`flex-1 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
+                userType === "jobseeker"
+                  ? "bg-white text-gray-900 shadow-sm"
+                  : "text-gray-500 hover:text-gray-700"
+              }`}
+              onClick={() => setUserType("jobseeker")}
+            >
+              Job Seeker
+            </button>
+            <button
+              type="button"
+              className={`flex-1 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
+                userType === "employer"
+                  ? "bg-white text-gray-900 shadow-sm"
+                  : "text-gray-500 hover:text-gray-700"
+              }`}
+              onClick={() => setUserType("employer")}
+            >
+              Employer
+            </button>
+          </div>
+          <form className="space-y-4" onSubmit={handleSignup}>
+            <div>
+              <label
+                htmlFor="firstname"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                {userType === "employer" ? "Company Name" : "Firstname"}
+              </label>
+              <input
+                required
+                type="text"
+                id="name"
+                className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+                placeholder={
+                  userType === "employer" ? "Tech Corp LLC" : "Firstname "
+                }
+                onChange={(e) => setFirstname(e.target.value)}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="lastname"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                {userType === "employer" ? "Company Name" : "Lastname"}
+              </label>
+              <input
+                required
+                type="text"
+                id="name"
+                className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+                placeholder={
+                  userType === "employer" ? "Tech Corp LLC" : "John Doe"
+                }
+                onChange={(e) => setLastname(e.target.value)}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                Email
+              </label>
+              <input
+                required
+                type="email"
+                id="email"
+                className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+                placeholder="your@email.com"
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                Password
+              </label>
+              <input
+                required
+                type="password"
+                id="password"
+                className="w-full px-4 py-2 bg-gray-50 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
+                placeholder="••••••••"
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition-colors duration-200 flex items-center justify-center"
+            >
+              {isLoading
+                ? "Creating Account..."
+                : userType === "employer"
+                ? "Create Employer Account"
+                : "Create Job Seeker Account"}
+            </button>
+          </form>
+
+          <div className="mt-6 text-center text-sm text-gray-600">
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              className="text-indigo-600 hover:text-indigo-500 font-medium"
+            >
+              Login
+            </Link>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default Signup;

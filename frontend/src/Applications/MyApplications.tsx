@@ -1,38 +1,40 @@
 // src/Applications/MyApplications.tsx
 
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import { ApplicationCard } from './components/ApplicationCard';
 import { Header } from '../Components/Header';
 import { Footer} from '../Components/Footer';
+import axios from 'axios';
 import type { Application } from '../Dashboard/JobSeeker/types';
 
 const MyApplications: React.FC = () => {
 
+const [applications, setApplications] = useState([]);
 
-  const [applications] = useState<Application[]>([
-    {
-      id: '1',
-      jobTitle: 'Senior Frontend Developer',
-      company: 'TechCorp Inc',
-      appliedDate: '12/11/2024',
-      status: 'Shortlisted',
-    },
-    {
-      id: '2',
-      jobTitle: 'Full Stack Engineer',
-      company: 'StartupXYZ',
-      appliedDate: '12/9/2024',
-      status: 'Applied',
-    },
-    {
-      id: '3',
-      jobTitle: 'DevOps Engineer',
-      company: 'TechCorp Inc',
-      appliedDate: '12/12/2024',
-      status: 'Applied',
-    },
-  ]);
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const response = await axios.get('http://localhost:3000/api/application/my-applications',     {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0aW1teWFkZWphbGFAZ21haWwiLCJyb2xlIjoiam9ic2Vla2VyIiwiaWF0IjoxNzY2MDk2Mzg5LCJleHAiOjE3NjYwOTk5ODl9.fjOJmqit0TDhIQukF1Cv0Mnw47XHgj_Jtdl63pgcZ18`,
+          },
+        }
+      );
 
+        console.log('Raw response:', response.data); // You’ll see { message, jobs }
+        
+        setApplications(response.data.applications); // ✅ get the array
+        console.log('Fetched jobs:', response.data.applications);
+      } catch (err) {
+        console.error('Error fetching jobs:', err);
+      }
+    };
+  
+    fetchJobs();
+    console.log('Applications state after fetch:', applications);
+  }, []);
+ 
   const user = { name: 'John Doe', email: 'john@example.com' }; // Replace with actual user data
   
   return (
@@ -51,7 +53,7 @@ const MyApplications: React.FC = () => {
             {/* Applications Grid - Uses gap-4 for spacing between cards */}
             <div className="flex flex-col gap-4">
                 {applications.map((application) => (
-                    <ApplicationCard key={application.id} application={application} />
+                    <ApplicationCard key={application.application_id} application={application} />
                 ))}
             </div>
         </main>
